@@ -548,6 +548,42 @@ $qrCode = QrCode::ltc(
 );
 ```
 
+## Nano Addresses
+
+Generate QR codes for Nano (XNO) payment URIs, as defined by the
+[Nano URI standard](https://docs.nano.org/integration-guides/the-basics/#uri-and-qr-code-standards).
+
+### Basic Usage
+
+```php
+use Akira\QrCode\Facades\QrCode;
+
+$qrCode = QrCode::nano('nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3');
+```
+
+### Parameters
+
+```php
+nano(string $address, int|string|null $amount = null, array $options = [])
+```
+
+- `$address` (string, required): Nano address (`nano_` or legacy `xrb_` prefix)
+- `$amount` (int|string, optional): Amount in raw (1 XNO = 10^30 raw); pass large amounts as strings
+- `$options` (array, optional):
+  - `label` (string): Payment label
+  - `message` (string): Payment message
+
+### Examples
+
+**1 XNO with Label and Message:**
+```php
+$qrCode = QrCode::xno(
+    'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3',
+    '1000000000000000000000000000000',
+    ['label' => 'Donation', 'message' => 'Thanks']
+);
+```
+
 ## Complete Examples from Playground
 
 ### Basic Text QR Codes

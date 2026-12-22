@@ -6,8 +6,10 @@ namespace Akira\QrCode\Support;
 
 use Akira\QrCode\DataTypes\EthereumDataType;
 use Akira\QrCode\DataTypes\LitecoinDataType;
+use Akira\QrCode\DataTypes\NanoDataType;
 use Akira\QrCode\ValueObjects\EthereumData;
 use Akira\QrCode\ValueObjects\LitecoinData;
+use Akira\QrCode\ValueObjects\NanoData;
 use Illuminate\Support\Fluent;
 
 final class PaymentDataTypeMapper
@@ -60,5 +62,29 @@ final class PaymentDataTypeMapper
         );
 
         return (string) LitecoinDataType::fromValueObject($litecoinData);
+    }
+
+    /**
+     * @param  array<int, mixed>  $arguments
+     */
+    public static function createNano(array $arguments): string
+    {
+        $args = new Fluent($arguments);
+        $optionsData = $args->get(2, []);
+        $options = new Fluent(is_array($optionsData) ? $optionsData : []);
+
+        $address = $args->get(0, '');
+        $amount = $args->get(1);
+        $label = $options->get('label');
+        $message = $options->get('message');
+
+        $nanoData = NanoData::create(
+            address: is_string($address) ? $address : '',
+            amount: is_int($amount) || is_string($amount) ? (string) $amount : null,
+            label: is_string($label) ? $label : null,
+            message: is_string($message) ? $message : null
+        );
+
+        return (string) NanoDataType::fromValueObject($nanoData);
     }
 }

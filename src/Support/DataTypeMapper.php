@@ -37,6 +37,7 @@ final class DataTypeMapper
             'btc', 'bitcoin' => self::createBitcoin($arguments),
             'eth', 'ethereum' => PaymentDataTypeMapper::createEthereum($arguments),
             'ltc', 'litecoin' => PaymentDataTypeMapper::createLitecoin($arguments),
+            'xno', 'nano' => PaymentDataTypeMapper::createNano($arguments),
             'geo' => self::createGeo($arguments),
             'phonenumber', 'phone' => self::createPhoneNumber($arguments),
             default => throw new BadMethodCallException("Method {$method} not found"),

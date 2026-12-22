@@ -36,6 +36,8 @@ use Throwable;
  * @method $this eth(string $address, int|float|string|null $value = null, array<string, mixed> $options = [])
  * @method $this litecoin(string $address, float $amount = 0.0, array<string, mixed> $options = [])
  * @method $this ltc(string $address, float $amount = 0.0, array<string, mixed> $options = [])
+ * @method $this nano(string $address, int|string|null $amount = null, array<string, mixed> $options = [])
+ * @method $this xno(string $address, int|string|null $amount = null, array<string, mixed> $options = [])
  * @method $this vcard(array<string, mixed> $contact)
  * @method $this contact(array<string, mixed> $contact)
  * @method $this calendar(array<string, mixed> $event)

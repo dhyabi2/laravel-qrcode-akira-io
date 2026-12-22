@@ -15,7 +15,7 @@ A clean, modern, and easy-to-use QR code generator for Laravel applications. Bui
 
 - Multiple output formats (PNG, SVG, EPS, WebP, PDF)
 - Highly customizable (colors, gradients, styles, sizes)
-- Specialized data types (WiFi, Email, vCard, Calendar, Phone, SMS, Geo, Bitcoin, Ethereum, Litecoin)
+- Specialized data types (WiFi, Email, vCard, Calendar, Phone, SMS, Geo, Bitcoin, Ethereum, Litecoin, Nano)
 - Logo/image merging support (from a file path or string content)
 - Built-in cache-backed generation and batch generation
 - Artisan command (`qrcode:generate`) with CSV batch mode
@@ -91,6 +91,9 @@ $qrCode = QrCode::ethereum(
 // Litecoin
 $qrCode = QrCode::litecoin('ltcaddress', 1.25);
 
+// Nano (amount in raw, 1 XNO = 10^30 raw)
+$qrCode = QrCode::nano('nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3', '1000000000000000000000000000000');
+
 // With styling
 $qrCode = QrCode::size(400)
     ->gradient(255, 0, 0, 0, 0, 255, 'diagonal')
@@ -120,6 +123,7 @@ Highlights: [Installation](docs/01-installation.md) - [Configuration](docs/02-co
 | Bitcoin | Payment address | `QrCode::bitcoin('address', 0.001, ['label' => 'Donation'])` |
 | Ethereum | Payment address | `QrCode::ethereum('0x...', '1000000000000000000', ['chainId' => 1])` |
 | Litecoin | Payment address | `QrCode::litecoin('address', 1.25, ['label' => 'Donation'])` |
+| Nano | Payment address | `QrCode::nano('nano_...', '1000000000000000000000000000000', ['label' => 'Donation'])` |
 
 ## Customization Options
 
